@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/logo_blue.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+
+    <title>Product - Harmony</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent-color: #2D1A6E;
+            --base-color: white;
+            --text-color: #2E2B41;
+            --input-color: #F3F0FF;
+        }
+
+
+        .small-container {
+            max-width: 1000px;
+            margin: auto;
+            padding-left: 25px;
+            padding-right: 20px;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .single-product {
+            margin-top: 80px;
+        }
+
+        .col-2 img {
+            max-width: 100%;
+            padding: 50px 0;
+        }
+
+        .single-product .col-2 img {
+            padding: 0;
+        }
+
+        .single-product .col-2 {
+            padding: 20px;
+        }
+
+        .col-2 {
+            flex-basis: 50%;
+            min-width: 300px;
+        }
+
+        .col-2 h1 {
+            font-size: 50px;
+            line-height: 60px;
+            margin: 25px 0;
+        }
+
+        .single-product h4 {
+            margin: 20px 0;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .single-product input {
+            width: 50px;
+            height: 40px;
+            padding-left: 10px;
+            font-size: 20px;
+            margin-right: 10px;
+            border: 1px solid var(--text-color);
+            border-radius: 5px;
+        }
+
+        input:focus {
+            outline: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: #555
+        }
+
+        p {
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-color);
+            text-align: center;
+            width: 100%;
+            color: #fff;
+            padding: 15px 30px;
+            margin: 30px 0;
+            border-radius: 30px;
+            transition: ease 0.5s;
+            cursor: pointer;
+
+        }
+
+        .btn:hover {
+            background-color: #1c1042;
+        }
+
+        .amountButton {
+            background-color: #d7d7d7;
+            font-size: large;
+            border: none;
+            height: 40px;
+            width: 40px;
+            border-radius: 100px;
+            margin: 0 10px;
+            transition: ease 0.5s;
+            cursor: pointer;
+        }
+
+        .amountButton:hover {
+            background-color: #c6c6c6;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div id="navbar-container"></div>
+        <script>
+            fetch('/nav')
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById('navbar-container').innerHTML = data;
+                    updateAuthButtons();
+                });
+        </script>
+    </header>
+    <main>
+        <section id="productDetail"></section>
+
+
+    </main>
+    <footer class="footer-container">
+        <div class="footer-top">
+            <div class="footer-logo">
+                <a href="/">
+                    <img src="/logo_blue.png" alt="Mahidol Learning Center Logo" class="nav-logo" />
+                </a>
+                <p class="logo-description">
+                    ศูนย์การเรียนรู้มหิดล, มหาวิทยาลัยมหิดล<br />
+                    ชั้น 1, 999 ถ.พุทธมณฑลสาย 4, ต.ศาลายา, อ.พุทธมณฑล, จ.นครปฐม 73170 ประเทศไทย
+                </p>
+            </div>
+
+            <section class="footer-nav">
+                <ul>
+                    <li><a href="/">หน้าหลัก (Home)</a></li>
+                    <li><a href="/products">ผลิตภัณฑ์ (Product)</a></li>
+                    <li><a href="/ourteam">ทีมของเรา (Our Team)</a></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Faculty of ICT, Mahidol University. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+
+<script src="/navbar.js"></script>
+<script defer>
+
+    function checkLogin() {
+
+        const token = localStorage.getItem("authToken");
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+
+        if (!token || isLoggedIn !== "true") {
+            alert("กรุณาเข้าสู่ระบบก่อนทำการซื้อสินค้า");
+            window.location.href = "/auth/signin";
+            return false;
+        }
+
+
+        return true;
+    }
+
+    async function callProductDetail(id) {
+        const response = await fetch(`http://localhost:8080/products/${id}`);
+        const data = await response.json();
+        return data;
+    }
+
+    async function renderProductDetail() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        const product = await callProductDetail(id);
+
+        document.getElementById("productDetail").innerHTML = `
+      <section class="small-container single-product">
+        <section class="row">
+          <section class="col-2">
+            <img src="${product.images}" alt="${product.product_name}" width="100%" id="ProductImg">
+          </section>
+
+          <section class="col-2">
+            <h1>${product.product_name}</h1>
+            <h4>${parseInt(product.price)} Baht</h4>
+
+            <div>
+              <button id="decreaseBtn" class="amountButton">-</button>
+              <input type="number" id="quantityInput" value="1" min="1" style="width:50px; text-align:center;">
+              <button id="increaseBtn" class="amountButton">+</button>
+            </div>
+
+            <br>
+            <button id="buyNowBtn" class="btn">Buy Now</button>
+
+            <h3>Product Details</h3>
+            <br>
+            <p>${product.description}</p>
+          </section>
+        </section>
+      </section>
+    `;
+
+        const quantityInput = document.getElementById("quantityInput");
+
+        // ปุ่มเพิ่มจำนวน
+        document.getElementById("increaseBtn").addEventListener("click", () => {
+            quantityInput.value = parseInt(quantityInput.value) + 1;
+        });
+
+        // ปุ่มลดจำนวน
+        document.getElementById("decreaseBtn").addEventListener("click", () => {
+            if (parseInt(quantityInput.value) > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        });
+
+        document.getElementById("buyNowBtn").addEventListener("click", () => {
+            if (!checkLogin()) {
+                return; 
+            }
+            const quantity = parseInt(document.getElementById("quantityInput").value);
+
+            const checkoutItem = {
+                product_id: product.product_id,
+                product_name: product.product_name,
+                product_price: product.price,
+                product_description: product.description,
+                quantity: quantity,
+                image: product.images
+            };
+
+            localStorage.setItem("checkoutItem", JSON.stringify(checkoutItem));
+            window.location.href = `/products/product/checkout?id=${product.product_id}`;
+        });
+
+    }
+
+    renderProductDetail();
+
+</script>
+</script>
+
+<script>
+    function logout() {
+        // ลบ token และสถานะการ login ออกจาก localStorage
+        localStorage.removeItem("authToken");
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("userRole");
+
+        alert("You have been logged out!");
+
+        // redirect ไปหน้า login
+        window.location.href = "/auth/signin";
+    }
+</script>
+
+</html>

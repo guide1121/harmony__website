@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/logo_blue.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+    <style>
+        main{
+            padding: 100px;
+        }
+        h1 {
+            color: #2d1a6e;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        input,
+        select,
+        button {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #2d1a6e;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #eaeaea;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            margin: 0 4px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background-color: #ebff79;
+            color: black;
+            border: none;
+        }
+
+        .btn-delete {
+            background-color: #ff5246;
+            color: white;
+            border: none;
+        }
+    </style>
+    <title>Product Management - Harmony</title>
+</head>
+
+<body>
+
+    <body>
+        <header>
+            <div id="navbar-container"></div>
+            <script>
+                fetch('/admin/nav')
+                    .then(res => res.text())
+                    .then(data => {
+                        document.getElementById('navbar-container').innerHTML = data;
+                        updateAuthButtons();
+                    });
+            </script>
+            <script>
+                function logout() {
+                    // ลบ token และสถานะการ login ออกจาก localStorage
+                    localStorage.removeItem("authToken");
+                    localStorage.removeItem("isLoggedIn");
+                    localStorage.removeItem("userRole");
+
+                    alert("You have been logged out!");
+
+                    // redirect ไปหน้า login
+                    window.location.href = "/auth/signin";
+                }
+            </script>
+        </header>
+        <main>
+
+            <h1>Product Management</h1>
+
+            <div class="controls">
+                <input type="text" id="searchName" placeholder="Search by product name" />
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <!-- categories will be injected here -->
+                </select>
+                <button onclick="searchProducts()">SEARCH</button>
+                <button onclick="goToAddProduct()">ADD PRODUCT</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Remaining</th>
+                        <th>Image</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <!-- rows will be injected here -->
+                </tbody>
+            </table>
+
+            <script>
+                let allProducts = [];
+                let allCategories = [];
+
+                async function fetchProducts() {
+                    try {
+                        const res = await fetch("http://localhost:8080/products", {
+                            headers: {
+                                "Authorization": localStorage.getItem("authToken")
+                            }
+                        });
+                        const result = await res.json();
+                        allProducts = result;
+                        renderProductTable(allProducts);
+                    } catch (err) {
+                        console.error("Failed to fetch products:", err);
+                    }
+                }
+
+                async function fetchCategories() {
+                    try {
+                        const res = await fetch("http://localhost:8080/category", {
+                            headers: {
+                                "Authorization": localStorage.getItem("authToken")
+                            }
+                        });
+                        const result = await res.json();
+                        if (!result.error) {
+                            allCategories = result;
+                            const select = document.getElementById("categoryFilter");
+                            allCategories.forEach(cat => {
+                                const option = document.createElement("option");
+                                option.value = cat.id;
+                                option.textContent = cat.name;
+                                select.appendChild(option);
+                            });
+                        }
+                    } catch (err) {
+                        console.error("Failed to fetch categories:", err);
+                    }
+                }
+
+                function renderProductTable(data) {
+                    const tbody = document.getElementById("productTableBody");
+                    tbody.innerHTML = "";
+
+                    data.forEach(p => {
+                        const row = document.createElement("tr");
+                        row.innerHTML = `
+        <td>${p.product_id}</td>
+        <td>${p.product_name}</td>
+        <td>${p.price} Baht</td>
+        <td>${p.remaining}</td>
+        <td>
+          ${p.images.length > 0 ? `<img src="${p.images[0]}" alt="Product Image" width="60"/>` : "No image"}
+        </td>
+        <td>
+          <button class="action-btn btn-edit" onclick="editProduct('${p.product_id}')">EDIT</button>
+          <button class="action-btn btn-delete" onclick="deleteProduct('${p.product_id}')">DELETE</button>
+        </td>
+      `;
+                        tbody.appendChild(row);
+                    });
+                }
+
+
+                function searchProducts() {
+                    const name = document.getElementById("searchName").value.toLowerCase();
+                    const categoryId = document.getElementById("categoryFilter").value;
+
+                    const filtered = allProducts.filter(p =>
+                        p.product_name.toLowerCase().includes(name) &&
+                        (categoryId === "" || p.category == categoryId)
+                    );
+
+                    renderProductTable(filtered);
+                }
+
+                function editProduct(id) {
+                    window.location.href = `/admin/products/edit?productid=${id}`;
+                }
+
+                async function deleteProduct(id) {
+                    if (!confirm("Are you sure you want to delete this product?")) return;
+
+                    try {
+                        const res = await fetch("http://localhost:8080/product", {
+                            method: "DELETE",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": localStorage.getItem("authToken")
+                            },
+                            body: JSON.stringify({ Product_ID: id })
+                        });
+
+                        const result = await res.json();
+                        if (!result.error) {
+                            alert("Product deleted successfully!");
+                            fetchProducts();
+                        } else {
+                            alert("Failed to delete product: " + result.message);
+                        }
+                    } catch (err) {
+                        console.error("Delete error:", err);
+                    }
+                }
+
+                function goToAddProduct() {
+                    window.location.href = "/admin/products/add";
+                }
+
+                // Initial load
+                fetchProducts();
+                fetchCategories();
+            </script>
+
+        </main>
+    </body>
+
+
+    <script src="/navbar.js"></script>
+
+</html>
+</body>
+
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="../assets/logo_white.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <style></style>
+    <title>Checkout - Harmony</title>
+    <style>
+        main {
+
+            padding-top: 50px;
+            background-color: #f3f0ff;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d1a6e;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            margin: 20px;
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 20px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #2d1a6e;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4b2fa3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div id="navbar-container"></div>
+        <script>
+            fetch('/nav')
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById('navbar-container').innerHTML = data;
+                    updateAuthButtons();
+                });
+        </script>
+    </header>
+    <main>
+        <h1>Confirm Your Order</h1>
+        <section class="container">
+            <table id="orderTable">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <label for="shippingMethod">Shipping Method</label>
+            <select id="shippingMethod">
+                <option value="1">รับหน้าร้าน</option>
+                <option value="2">จัดส่ง</option>
+            </select>
+
+            <button onclick="confirmOrder()">Confirm Order</button>
+        </section>
+    </main>
+
+
+    <script>
+        const selectedItem = JSON.parse(localStorage.getItem("checkoutItem"));
+
+
+        function renderOrderTable() {
+            const tbody = document.querySelector("#orderTable tbody");
+            tbody.innerHTML = `
+    <tr>
+      <td>${selectedItem.product_name}</td>
+      <td>${selectedItem.product_price} Baht</td>
+      <td>${selectedItem.quantity}</td>
+      <td>${selectedItem.product_price * selectedItem.quantity} Baht</td>
+    </tr>
+  `;
+        }
+
+        async function confirmOrder() {
+            const shipping_id = document.getElementById("shippingMethod").value;
+
+            const payload = {
+                product_id: selectedItem.product_id,
+                quantity: selectedItem.quantity,
+                price: selectedItem.product_price,
+                shipping_id: shipping_id
+            };
+
+            try {
+                const res = await fetch("http://localhost:8080/orders", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "authorization": localStorage.getItem("authToken")
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await res.json();
+                if (!result.error) {
+                    alert("Order placed successfully!");
+                    localStorage.setItem("lastOrderId", result.order_id);
+                    localStorage.removeItem("checkoutItem");
+                    window.location.href = "/products/product/checkout/success";
+                } else {
+                    alert("Failed to place order: " + result.message);
+                }
+            } catch (err) {
+                console.error("Order error:", err);
+                alert("Network error while placing order");
+            }
+        }
+
+        renderOrderTable();
+    </script>
+    <footer class="footer-container">
+        <div class="footer-top">
+            <div class="footer-logo">
+                <a href="/">
+                    <img src="/logo_blue.png" alt="Mahidol Learning Center Logo" class="nav-logo" />
+                </a>
+                <p class="logo-description">
+                    ศูนย์การเรียนรู้มหิดล, มหาวิทยาลัยมหิดล<br />
+                    ชั้น 1, 999 ถ.พุทธมณฑลสาย 4, ต.ศาลายา, อ.พุทธมณฑล, จ.นครปฐม 73170 ประเทศไทย
+                </p>
+            </div>
+
+            <section class="footer-nav">
+                <ul>
+                    <li><a href="/">หน้าหลัก (Home)</a></li>
+                    <li><a href="/products">ผลิตภัณฑ์ (Product)</a></li>
+                    <li><a href="/ourteam">ทีมของเรา (Our Team)</a></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Faculty of ICT, Mahidol University. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+<script src="/navbar.js"></script>
+<script>
+    function logout() {
+        // ลบ token และสถานะการ login ออกจาก localStorage
+        localStorage.removeItem("authToken");
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("userRole");
+
+        alert("You have been logged out!");
+
+        // redirect ไปหน้า login
+        window.location.href = "/auth/signin";
+    }
+</script>
+
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/logo_blue.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+
+    <title>Users Management- Harmony</title>
+
+    <style>
+        main {
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d1a6e;
+            margin-bottom: 20px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 10px 20px;
+            background-color: #2d1a6e;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4b2fa3;
+        }
+
+        .back-btn {
+            background-color: #ccc;
+            color: black;
+            margin-left: 10px;
+        }
+
+        img.preview {
+            margin-top: 10px;
+            max-width: 150px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <body>
+        <header>
+            <div id="navbar-container"></div>
+            <script>
+                fetch('/admin/nav')
+                    .then(res => res.text())
+                    .then(data => {
+                        document.getElementById('navbar-container').innerHTML = data;
+                        updateAuthButtons();
+                    });
+            </script>
+            <script>
+                function logout() {
+                    // ลบ token และสถานะการ login ออกจาก localStorage
+                    localStorage.removeItem("authToken");
+                    localStorage.removeItem("isLoggedIn");
+                    localStorage.removeItem("userRole");
+
+                    alert("You have been logged out!");
+
+                    // redirect ไปหน้า login
+                    window.location.href = "/auth/signin";
+                }
+            </script>
+        </header>
+        <main>
+
+            <h1>Edit Product</h1>
+            <form id="editProductForm">
+                <label for="productName">Product Name</label>
+                <input type="text" id="productName" required />
+
+                <label for="productPrice">Price</label>
+                <input type="number" id="productPrice" required />
+
+                <label for="productDescription">Description</label>
+                <textarea id="productDescription" rows="4" required></textarea>
+
+                <label for="productGender">Gender</label>
+                <select id="productGender" required>
+                    <option value="Unisex">Unisex</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+
+                <label for="productCategory">Category</label>
+                <select id="productCategory" required>
+                    <option value="">Select Category</option>
+                </select>
+
+                <label for="productQuantity">Remaining Quantity</label>
+                <input type="number" id="productQuantity" min="0" required />
+
+                <label for="productImage">Upload New Image</label>
+                <input type="file" id="productImage" accept="image/*" />
+                <img id="currentImage" class="preview" alt="Current Product Image" />
+
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="submit">Save Changes</button>
+                    <button type="button" class="back-btn" onclick="goBack()">Cancel</button>
+                </div>
+            </form>
+
+            <script>
+                const urlParams = new URLSearchParams(window.location.search);
+                const productId = urlParams.get("productid");
+
+                async function fetchProduct() {
+                    try {
+                        const res = await fetch(`http://localhost:8080/products/${productId}`, {
+                            headers: { "Authorization": localStorage.getItem("authToken") }
+                        });
+                        const product = await res.json();
+
+                        document.getElementById("productName").value = product.product_name;
+                        document.getElementById("productPrice").value = product.price;
+                        document.getElementById("productDescription").value = product.description;
+                        document.getElementById("productGender").value = product.gender;
+                        document.getElementById("productCategory").value = product.category;
+                        document.getElementById("productQuantity").value = product.remaining;
+
+                        if (product.images && product.images.length > 0) {
+                            document.getElementById("currentImage").src = product.images[0];
+                        }
+                    } catch (err) {
+                        console.error("Failed to fetch product:", err);
+                    }
+                }
+
+                async function fetchCategories() {
+                    try {
+                        const res = await fetch("http://localhost:8080/category", {
+                            headers: { "Authorization": localStorage.getItem("authToken") }
+                        });
+                        const result = await res.json();
+                        if (!result.error) {
+                            const select = document.getElementById("productCategory");
+                            result.forEach(cat => {
+                                const option = document.createElement("option");
+                                option.value = cat.id;
+                                option.textContent = cat.name;
+                                select.appendChild(option);
+                            });
+                        }
+                    } catch (err) {
+                        console.error("Failed to fetch categories:", err);
+                    }
+                }
+
+                document.getElementById("editProductForm").addEventListener("submit", async function (e) {
+                    e.preventDefault();
+
+                    const formData = new FormData();
+                    formData.append("product_id", productId);
+                    formData.append("product_name", document.getElementById("productName").value);
+                    formData.append("product_price", document.getElementById("productPrice").value);
+                    formData.append("product_description", document.getElementById("productDescription").value);
+                    formData.append("product_gender", document.getElementById("productGender").value);
+                    formData.append("category_id", document.getElementById("productCategory").value);
+                    formData.append("remaining_quantity", document.getElementById("productQuantity").value);
+
+                    const fileInput = document.getElementById("productImage");
+                    if (fileInput.files.length > 0) {
+                        formData.append("image", fileInput.files[0]);
+                    }
+
+                    try {
+                        const res = await fetch("http://localhost:8080/product", {
+                            method: "PUT",
+                            headers: { "Authorization": localStorage.getItem("authToken") },
+                            body: formData
+                        });
+                        const result = await res.json();
+                        if (!result.error) {
+                            alert("Product updated successfully!");
+                            window.location.href = "/admin/products";
+                        } else {
+                            alert("Failed to update product: " + result.message);
+                        }
+                    } catch (err) {
+                        console.error("Update error:", err);
+                    }
+                });
+
+                function goBack() {
+                    window.location.href = "/admin/products";
+                }
+
+                fetchProduct();
+                fetchCategories();
+            </script>
+
+        </main>
+    </body>
+    <script src="/navbar.js"></script>
+
+</html>
+</body>
+
+</html>

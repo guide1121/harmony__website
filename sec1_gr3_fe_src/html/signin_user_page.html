@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/logo_blue.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+    <script>
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+        const role = localStorage.getItem("userRole");
+        if (isLoggedIn === "true" && role === "2") {
+            window.location.href = "/";
+        } else if (isLoggedIn === "true" && role === "1") {
+            window.location.href = "/admin/portal";
+        }
+    </script>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --accent-color: #2D1A6E;
+            --base-color: white;
+            --text-color: #2E2B41;
+            --input-color: #F3F0FF;
+        }
+
+        html {
+            font-size: 12pt;
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        body {
+            min-height: 100vh;
+            background-image: url(/assets_login_reg/background.jpg);
+            background-size: cover;
+            background-position: right;
+            overflow: hidden;
+        }
+
+        .wrapper {
+            box-sizing: border-box;
+            background-color: var(--base-color);
+            height: 100vh;
+            width: max(40%, 600px);
+            padding: 10px;
+            border-radius: 0 20px 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        form {
+            width: min(400px, 100%);
+            margin-top: 20px;
+            margin-bottom: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        form>section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        form label {
+            flex-shrink: 0;
+            height: 50px;
+            width: 50px;
+            background-color: var(--accent-color);
+            fill: var(--base-color);
+            color: var(--base-color);
+            border-radius: 10px 0 0 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        form input {
+            box-sizing: border-box;
+            flex-grow: 1;
+            min-width: 0;
+            height: 50px;
+            padding: 1em;
+            font: inherit;
+            border-radius: 0 10px 10px 0;
+            border: 2px solid var(--input-color);
+            border-left: none;
+            background-color: var(--input-color);
+            transition: 150ms ease;
+        }
+
+        form input:hover {
+            border-color: var(--accent-color);
+        }
+
+        form input:focus {
+            outline: none;
+            border-color: var(--text-color);
+        }
+
+        section:has(input:focus)>label {
+            background-color: var(--text-color);
+        }
+
+        form input::placeholder {
+            color: var(--text-color);
+        }
+
+        form button {
+            margin-top: 10px;
+            border: none;
+            border-radius: 1000px;
+            padding: .85em 4em;
+            background-color: var(--accent-color);
+            color: var(--base-color);
+            font: inherit;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 150ms ease;
+        }
+
+        form button:hover {
+            background-color: var(--text-color);
+        }
+
+        form button:focus {
+            outline: none;
+            background-color: var(--text-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent-color)
+        }
+
+
+        @media(max-width: 1100px) {
+            .wrapper {
+                width: min(600px, 100%);
+                border-radius: 0;
+            }
+        }
+
+        form section.incorrect label {
+            background-color: rgb(255, 48, 48);
+        }
+
+        form section.incorrect input {
+            border-color: rgb(255, 48, 48);
+        }
+
+        #error-message {
+            color: rgb(255, 48, 48);
+        }
+    </style>
+
+    <title>Sign In</title>
+</head>
+
+<body>
+    <section class="wrapper">
+        <h1>Sign in</h1>
+        <p id="error-message"></p>
+        <form id="form" novalidate>
+            <section>
+                <label for="email-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="#FFFFFF">
+                        <path
+                            d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280 320-200v-80L480-520 160-720v80l320 200Z" />
+                    </svg>
+                </label>
+                <input required type="text" name="email" id="email-input" placeholder="Email">
+            </section>
+            <section>
+                <label for="password-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="#00000">
+                        <path
+                            d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z" />
+                    </svg>
+                </label>
+                <input required type="password" name="password" id="password-input" placeholder="Password">
+            </section>
+            <button type="submit">Sign in</button>
+        </form>
+        <p>Doesn't have an Account? <a href="/auth/signup">Sign Up</a></p>
+    </section>
+
+</body>
+<script defer>
+    //js that check error in form
+
+    const form = document.getElementById('form')
+    const email_input = document.getElementById('email-input')
+    const password_input = document.getElementById('password-input')
+    const error_message = document.getElementById('error-message')
+
+
+    async function loginAPI(email, password) {
+        try {
+            const response = await fetch("http://localhost:8080/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ Email: email, Password: password }),
+            });
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            if (err) return res.status(500).json({ success: false, message: "Database error" });
+        }
+    }
+
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = email_input.value;
+        const password = password_input.value;
+
+        const response = await loginAPI(email, password);
+
+        if (response.success) {
+            // เก็บ token และ role ลง localStorage
+            localStorage.setItem("authToken", response.token);
+            localStorage.setItem("isLoggedIn", "true");
+            localStorage.setItem("userRole", response.user.role);
+            localStorage.setItem("userID", response.user.id);
+
+            alert("Login Success!");
+
+            // ตรวจสอบ role แล้ว redirect
+            if (response.user.role === 1) {
+                window.location.href = "/admin/portal";
+            } else if (response.user.role === 2) {
+                window.location.href = "/";
+            } else {
+                error_message.textContent = "Unknown role";
+            }
+        } else {
+            error_message.textContent = response.message;
+            console.log(response);
+        }
+
+        document.querySelectorAll('form section').forEach(sec => {
+            sec.classList.remove('incorrect')
+        })
+
+        let errors = []
+        errors = getSigninFormErrors(email_input.value, password_input.value)
+
+
+        if (errors.length > 0) {
+            //check if have error
+            e.preventDefault()
+            error_message.innerText = errors.join(". ")
+        }
+
+        function getSigninFormErrors(email, password) {
+
+            let errors = []
+            if (email === "" || email == null) {
+                errors.push('Email is required')
+                email_input.parentElement.classList.add('incorrect')
+            }
+
+            if (!password) {
+                errors.push('Password is required')
+                password_input.parentElement.classList.add('incorrect')
+            } return errors;
+        }
+
+
+        const allInputs = [email_input, password_input]
+
+        allInputs.forEach(input => {
+            input.addEventListener('input', () => {
+                if (input.parentElement.classList.contains('incorect')) {
+                    input.parentElement.classList.remove('incorrect')
+                    error_message, innerText = ''
+                }
+            })
+        })
+
+    })
+</script>
+
+</html>

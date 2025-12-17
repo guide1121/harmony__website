@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/logo_blue.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+    <link rel="stylesheet" href="/styles/product_grid.css" />
+    <link rel="stylesheet" href="/styles/category_grid.css" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+
+    <title>Home - Harmony</title>
+</head>
+<style>
+    main {
+        margin-top: 5vh;
+    }
+
+
+    .banner-container {
+        position: relative;
+        width: 100%;
+        height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .banner-container .my_cover {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+        filter: brightness(70%);
+    }
+
+    .banner-content {
+        text-align: center;
+        color: #fff;
+        max-width: 600px;
+        padding: 20px;
+        text-shadow: 2px 2px 20px #000000;
+    }
+
+    .banner-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+
+    }
+
+    .banner-content p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+    }
+
+    /* การ์ดแผนที่เหนือ footer */
+    .map-section {
+        background: linear-gradient(180deg, #0b1a2e 0%, var(--card) 100%);
+        border: 1px solid #1f2937;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .map-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-bottom: 1px solid #1f2937;
+    }
+
+    .map-header h2 {
+        margin: 0;
+        color: #ffffff;
+        font-size: clamp(18px, 3vw, 22px);
+    }
+
+    .map-bg {
+        background: #4674b4;
+    }
+
+    .badge {
+        background: rgba(255, 255, 255, 0.15);
+        color: var(--accent);
+        border: 1px solid #5fa8e0;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+    }
+
+    /* กล่องแผนที่: ต้องกำหนดความสูงแน่นอน */
+    #map {
+        width: 100%;
+        height: 380px;
+        /* ปรับได้ตามต้องการ */
+    }
+
+    /* ข้อมูลติดต่อใต้แผนที่ */
+    .info {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 18px 20px 22px;
+    }
+
+    .info-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        color: #fff;
+        font-size: 14px;
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        margin-top: 6px;
+        flex-shrink: 0;
+    }
+
+    a {
+        text-decoration: none;
+    }
+</style>
+
+<body>
+    <header>
+        <div id="navbar-container"></div>
+        <script>
+            fetch('/nav')
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById('navbar-container').innerHTML = data;
+                    updateAuthButtons();
+                });
+        </script>
+    </header>
+    <main>
+        <section class="banner-container">
+            <div class="banner-content">
+                <h2>Welcome to</h2>
+                <h1>The Harmony by MU</h1>
+                <p>The Harmony by MU เป็นร้านค้าทางการของมหาวิทยาลัยมหิดล ที่จำหน่ายสินค้าที่ระลึก และ
+                    เครื่องแบบนักศึกษาของมหาวิทยาลัยมหิดล</p>
+            </div>
+            <img class="my_cover" src="/asset_home/banner1.png" alt="Banner Image">
+        </section>
+
+        <section class="category-page">
+            <br>
+            <h1>Category</h1>
+            <div id="categoryGrid" class="category-grid"></div>
+        </section>
+
+
+        <section class="products-page">
+            <br>
+            <h1>ALL PRODUCTS</h1>
+            <div id="productGrid" class="product-grid"></div>
+        </section>
+
+
+        <section class="map-bg">
+            <div class="map-header">
+                <h2 id="map-title">แผนที่ตั้งของ The Harmony</h2>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=13.794119045764488, 100.32156241948093"
+                    target="_blank" rel="noopener">
+                    <span class="badge">เปิดนำทาง</span></a>
+            </div>
+
+            <div id="map" role="region" aria-label="แผนที่ตั้ง"></div>
+
+            <div class="info">
+                <div class="info-item">
+                    <span class="dot"></span>
+                </div>
+                <div class="info-item">
+                    <span class="dot"></span>
+                    <div>
+                        <strong>เวลาทำการ:</strong><br />
+                        จันทร์–ศุกร์ 09:00–16:45 น.
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="dot"></span>
+                    <div>
+                        <strong>ติดต่อเรา:</strong><br />
+                        065 236 1798
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+
+    <footer class="footer-container">
+        <div class="footer-top">
+            <div class="footer-logo">
+                <a href="/">
+                    <img src="/logo_blue.png" alt="Mahidol Learning Center Logo" class="nav-logo" />
+                </a>
+                <p class="logo-description">
+                    ศูนย์การเรียนรู้มหิดล, มหาวิทยาลัยมหิดล<br />
+                    ชั้น 1, 999 ถ.พุทธมณฑลสาย 4, ต.ศาลายา, อ.พุทธมณฑล, จ.นครปฐม 73170 ประเทศไทย
+                </p>
+            </div>
+
+            <section class="footer-nav">
+                <ul>
+                    <li><a href="/">หน้าหลัก (Home)</a></li>
+                    <li><a href="/products">ผลิตภัณฑ์ (Product)</a></li>
+                    <li><a href="/ourteam">ทีมของเรา (Our Team)</a></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Faculty of ICT, Mahidol University. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+
+<script>
+    const BKK_CENTER = { lat: 13.794119045764488, lng: 100.32156241948093 };
+
+    const DARK_STYLE = [
+        { elementType: "geometry", stylers: [{ color: "#1b2a41" }] },
+        { elementType: "labels.text.stroke", stylers: [{ color: "#1b2a41" }] },
+        { elementType: "labels.text.fill", stylers: [{ color: "#cbd5e1" }] },
+        { featureType: "poi", stylers: [{ visibility: "off" }] },
+        { featureType: "road", elementType: "geometry", stylers: [{ color: "#334155" }] },
+        { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#e2e8f0" }] },
+        { featureType: "water", elementType: "geometry", stylers: [{ color: "#0ea5e9" }] },
+        { featureType: "transit", stylers: [{ visibility: "off" }] }
+    ];
+
+    function initMap() {
+        const map = new google.maps.Map(document.getElementById("map"), {
+            center: BKK_CENTER,
+            zoom: 15,
+            styles: DARK_STYLE,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: true
+        });
+
+        const marker = new google.maps.Marker({
+            position: BKK_CENTER,
+            map,
+            title: "The Harmony",
+            animation: google.maps.Animation.DROP
+        });
+
+        const info = new google.maps.InfoWindow({
+            content: `
+          <div style="font-size:14px;color:#111">
+            <strong>The Harmony by MU</strong><br/>
+            อาคารศูนย์การเรียนรู้ ชั้น 1, มหาวิทยาลัยมหิดล, ศาลายา<br/>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=13.794119045764488, 100.32156241948093" target="_blank" rel="noopener">
+              <br><span class="badge">เปิดนำทาง</span>
+            </a>
+          </div>
+        `
+        });
+
+        marker.addListener("click", () => info.open({ anchor: marker, map }));
+
+        info.open({ anchor: marker, map });
+    }
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCw9JTfMnn3oi25Ol-GOvrk-OgUE5akAeY&callback=initMap"
+    defer></script>
+<script src="/navbar.js"></script>
+<script src="/renderProduct.js"></script>
+<script src="/renderCategory.js"></script>
+<script>
+    function logout() {
+        // ลบ token และสถานะการ login ออกจาก localStorage
+        localStorage.removeItem("authToken");
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("userRole");
+
+        alert("You have been logged out!");
+
+        // redirect ไปหน้า login
+        window.location.href = "/auth/signin";
+    }
+</script>
+
+</html>

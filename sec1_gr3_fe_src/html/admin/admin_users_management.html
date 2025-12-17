@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/logo_blue.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+
+    <title>Users Management- Harmony</title>
+
+    <style>
+        :root {
+            --accent-color: #2d1a6e;
+            --base-color: white;
+            --text-color: #2e2b41;
+            --input-color: #f3f0ff;
+        }
+
+        .admin-management {
+            max-width: 1000px;
+            margin: 40px auto;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .admin-management h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .search-add-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-add-bar input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-search {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-add {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .admin-table th {
+            background-color: #f2f2f2;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            margin: 0 4px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background-color: #ebff79;
+            color: black;
+            border: none;
+        }
+
+        .btn-delete {
+            background-color: #ff5246;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <body>
+        <header>
+            <div id="navbar-container"></div>
+            <script>
+                fetch('/admin/nav')
+                    .then(res => res.text())
+                    .then(data => {
+                        document.getElementById('navbar-container').innerHTML = data;
+                        updateAuthButtons(); 
+                    });
+            </script>
+            <script>
+                function logout() {
+                    // ลบ token และสถานะการ login ออกจาก localStorage
+                    localStorage.removeItem("authToken");
+                    localStorage.removeItem("isLoggedIn");
+                    localStorage.removeItem("userRole");
+
+                    alert("You have been logged out!");
+
+                    // redirect ไปหน้า login
+                    window.location.href = "/auth/signin";
+                }
+            </script>
+        </header>
+        <main>
+            <section>
+                <section class="admin-management">
+                    <h1>Admin Account Management</h1>
+
+                    <!-- Search & Add Section -->
+                    <div class="search-add-bar">
+                        <input type="text" id="searchId" placeholder="Search by ID" />
+                        <input type="text" id="searchName" placeholder="Search by Name" />
+                        <input type="text" id="searchLastname" placeholder="Search by Lastname" />
+                        <button id="searchBtn" class="btn btn-search">SEARCH</button>
+                        <button id="addBtn" class="btn btn-add" onclick="goToAdd()">ADD</button>
+                    </div>
+
+                    <!-- Admin List Table -->
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Lastname</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody">
+                            <!-- Rendered rows go here -->
+                        </tbody>
+                    </table>
+                </section>
+
+            </section>
+
+
+        </main>
+    </body>
+
+    <script>
+        let allAdmins = [];
+
+        function goToAdd() {
+            window.location.href = "/admin/users/add"
+        }
+
+        function renderAdminTable(data) {
+            const tbody = document.getElementById("adminTableBody");
+            tbody.innerHTML = "";
+
+            const currentUserId = localStorage.getItem("userID"); 
+
+            data.forEach(admin => {
+                const isSelf = admin.id == currentUserId;
+
+                const row = document.createElement("tr");
+                row.innerHTML = `
+            <td>${admin.id}</td>
+            <td>${admin.name}</td>
+            <td>${admin.lastname}</td>
+            <td>
+              <button class="action-btn btn-edit" onclick="editAdmin('${admin.id}')">EDIT</button>
+              <button class="action-btn btn-delete" onclick="deleteAdmin('${admin.id}')" ${isSelf ? "disabled title='Cannot delete yourself'" : ""}>DELETE</button>
+            </td>
+        `;
+                tbody.appendChild(row);
+            });
+        }
+
+        async function deleteAdmin(userId) {
+            if (!confirm("คุณต้องการจะลบข้อมูลหรือไม่ ?")) return;
+
+            try {
+                const response = await fetch("http://localhost:8080/user", {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": localStorage.getItem("authToken")
+                    },
+                    body: JSON.stringify({ User_ID: userId })
+                });
+
+                const result = await response.json();
+
+                if (!result.error) {
+                    alert("Admin deleted successfully!");
+                    // รีโหลดข้อมูลใหม่
+                    fetchAdmins();
+                } else {
+                    alert("Failed to delete admin: " + result.message);
+                }
+            } catch (error) {
+                console.error("Network error:", error);
+                alert("Network error while deleting admin");
+            }
+        }
+        function editAdmin(userId) {
+            window.location.href = "/admin/users/edit?userid=" + userId;
+        }
+        async function fetchAdmins() {
+            const currentUserId = localStorage.getItem("userID");
+            try {
+                const response = await fetch(`http://localhost:8080/users`, {
+                    headers: {
+                        "Authorization": localStorage.getItem("authToken")
+                    }
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    allAdmins = result.data;
+                    renderAdminTable(allAdmins);
+                } else {
+                    console.error("Failed to fetch admins:", result.message);
+                }
+            } catch (error) {
+                console.error("Network error:", error);
+            }
+        }
+
+        document.getElementById("searchBtn").addEventListener("click", () => {
+            const id = document.getElementById("searchId").value.toLowerCase();
+            const name = document.getElementById("searchName").value.toLowerCase();
+            const lastname = document.getElementById("searchLastname").value.toLowerCase();
+
+            const filtered = allAdmins.filter(admin =>
+                admin.id.toLowerCase().includes(id) &&
+                admin.name.toLowerCase().includes(name) &&
+                admin.lastname.toLowerCase().includes(lastname)
+            );
+
+            renderAdminTable(filtered);
+        });
+
+        // Initial render
+        fetchAdmins();
+    </script>
+    <script src="/navbar.js"></script>
+
+
+</html>
+</body>
+
+</html>

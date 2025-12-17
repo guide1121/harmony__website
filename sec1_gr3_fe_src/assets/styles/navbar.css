@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+
+.nav-logo {
+  height: 70px;
+}
+
+nav {
+  background-color: white;
+  position: fixed;
+  top: 0;
+  box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  z-index: 9999;
+}
+
+nav ul {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+nav li {
+  height: 60px;
+}
+
+nav a {
+  height: 100%;
+  padding: 0 30px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  color: black;
+  transition: all 0.3s ease;
+}
+
+.list:hover {
+  background-color: #2b1671;
+  color: white;
+}
+
+.list:hover .icon{
+  background-color: #2b1671;
+  fill: white;
+}
+
+.nav-search {
+  height: 24px
+}
+
+nav a:hover .nav-search {
+  filter: invert(1);
+}
+
+nav li:first-child {
+  margin-right: auto;
+}
+
+.nav-signin-btn {
+  cursor: pointer;
+  color: white;
+  background-color: #2b1671;
+  height: 40px;
+  margin-top: 8px;
+  margin-right: 16px;
+  margin-left: 16px;
+  border-radius: 30px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #2b167100;
+}
+
+.nav-signin-btn:hover {
+  color: #2b1671;
+  background-color: rgb(255, 255, 255);
+  border-style: solid;
+  border-width: 1px;
+  border-color: #2b1671;
+}
+
+.nav-signout-btn {
+  cursor: pointer;
+  color: white;
+  background-color: #970000;
+  height: 40px;
+  margin-top: 8px;
+  margin-right: 16px;
+  margin-left: 16px;
+  border-radius: 30px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #2b167100;
+}
+
+.sidebar{
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 250px;
+  z-index: 999;
+  background-color: rgba(255, 255, 255, 0.402);
+  backdrop-filter: blur(10px);
+  box-shadow: -10px 0 10px rgba(0, 0, 0, 0.1);
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.sidebar li{
+  width: 100%;
+}
+
+.sidebar a {
+  width: 100%;
+}
+
+.menu-button{
+  display: none;
+}
+
+@media(max-width: 768px) {
+  .hideOnMobile{
+    display: none;
+  }
+  .nav-signin-btn {
+    margin-top: 14%;
+    height: 36px;
+    padding: 0 16px;
+    font-size: 13px; /* สำหรับ tablet หรือมือถือ */
+  }
+  .menu-button{
+    display: block;
+  }
+}
+
+@media(max-width: 480px) {
+  .sidebar{
+    width:100%
+  }
+  .nav-signin-btn {
+    font-size: 12px; /* สำหรับมือถือจอเล็ก */
+  }
+}

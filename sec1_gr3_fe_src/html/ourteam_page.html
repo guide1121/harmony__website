@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/logo_blue.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <style>
+        .container {
+            margin-top: 66px;
+            margin-bottom: 112px;
+            justify-items: center;
+        }
+
+        .boxes {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            text-align: center;
+            margin-top: 112px;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 180px;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            align-content: space-between;
+            gap: 50px;
+            box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 21px;
+            transition: all 0.3s ease;
+        }
+
+        .box:hover {
+            transform: scale(1.05);
+            box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .box img {
+            height: 100px;
+        }
+
+        .box-name {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .box-social {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .box-social a {
+            background-color: #2d1a6e;
+            padding: 10px;
+            border-color: #2d1a6e;
+            border-style: solid;
+            border-width: 2px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .box-social a img {
+            height: 20px;
+            box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1);
+            filter: invert(1);
+        }
+
+        .box-social a:hover {
+            background-color: white;
+        }
+
+        .box-social a:hover img {
+            filter: invert(0);
+        }
+    </style>
+
+    <title>Our Team - Harmony</title>
+</head>
+
+<body>
+    <header>
+        <div id="navbar-container"></div>
+        <script>
+            fetch('/nav')
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById('navbar-container').innerHTML = data;
+                    updateAuthButtons();
+                });
+        </script>
+    </header>
+    <main>
+        <section class="container">
+            <h1 style="font-size: 50px;">OUR TEAM</h1>
+            <section class="boxes">
+                <section class="box">
+                    <img src="/assets_ourteam/205871.jpg" alt="" style="border-radius: 15px">
+                    <section class="box-name">
+                        <h3>นาปาล์ม</h3>
+                        <p>กฤตนัย งามปัญจะ</p>
+                        <p>6787004</p>
+                    </section>
+                    <section class="box-social">
+                        <a href="https://www.instagram.com/k_t.ni?igsh=dzJuZGdzc2lnc2Np"><img src="/assets_ourteam/instagram.png" alt=""></a>
+                        <a href="mailto:ktittanai.nga@mahidol.ac.th"><img src="/assets_ourteam/mail.png" alt=""></a>
+                    </section>
+                </section>
+                <section class="box">
+                    <img src="/assets_ourteam/S__48521222.jpg" alt="" style="border-radius: 15px">
+                    <section class="box-name">
+                        <h3>ไกด์</h3>
+                        <p>ณภัทร โพธิ์เรือง</p>
+                        <p>6787021</p>
+                    </section>
+                    <section class="box-social">
+                        <a href="https://www.instagram.com/nphr._?igsh=Z3B2YXVyZDhrdmx6"><img src="/assets_ourteam/instagram.png" alt=""></a>
+                        <a href="mailto:naphat.phu@mahidol.ac.th"><img src="/assets_ourteam/mail.png" alt=""></a>
+                    </section>  
+                </section>
+                <section class="box">
+                    <img src="/assets_ourteam/12C92573-C1CD-428C-B123-AD9C57DCC72D.jpg" alt="" style="border-radius: 15px">
+                    <section class="box-name">
+                        <h3>เบลล์</h3>
+                        <p>นฤภร เจริญถาวรนนท์</p>
+                        <p>6787046</p>
+                    </section>
+                    <section class="box-social">
+                        <a href="https://www.instagram.com/bbmbbx?igsh=cGozbTUwbDljMDFo"><img src="/assets_ourteam/instagram.png" alt=""></a>
+                        <a href="mailto:naroueporn.cha@mahidol.ac.th"><img src="/assets_ourteam/mail.png" alt=""></a>
+                    </section>
+                </section>
+                <section class="box">
+                    <img src="/assets_ourteam/S__13484035.jpg" alt="" style="border-radius: 15px">
+                    <section class="box-name">
+                        <h3>เปรม</h3>
+                        <p>กัญญาภัค เหมวิลัย</p>
+                        <p>6787088</p>
+                    </section>
+                    <section class="box-social">
+                        <a href="https://www.instagram.com/pm_premmy?igsh=MWJzZnk2anliODhkcw=="><img src="/assets_ourteam/instagram.png" alt="" </a>
+                        <a href="mailto:kanyapak.hem@mahidol.ac.th"><img src="/assets_ourteam/mail.png" alt=""></a>
+                    </section>
+                </section>
+            </section>
+        </section>
+    </main>
+    <footer class="footer-container">
+        <div class="footer-top">
+            <div class="footer-logo">
+                <a href="/">
+                    <img src="/logo_blue.png" alt="Mahidol Learning Center Logo" class="nav-logo" />
+                </a>
+                <p class="logo-description">
+                    ศูนย์การเรียนรู้มหิดล, มหาวิทยาลัยมหิดล<br />
+                    ชั้น 1, 999 ถ.พุทธมณฑลสาย 4, ต.ศาลายา, อ.พุทธมณฑล, จ.นครปฐม 73170 ประเทศไทย
+                </p>
+            </div>
+
+            <section class="footer-nav">
+                <ul>
+                    <li><a href="/">หน้าหลัก (Home)</a></li>
+                    <li><a href="/products">ผลิตภัณฑ์ (Product)</a></li>
+                    <li><a href="/ourteam">ทีมของเรา (Our Team)</a></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Faculty of ICT, Mahidol University. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+<script src="/navbar.js"></script>
+<script>
+    function logout() {
+        // ลบ token และสถานะการ login ออกจาก localStorage
+        localStorage.removeItem("authToken");
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("userRole");
+
+        alert("You have been logged out!");
+
+        // redirect ไปหน้า login
+        window.location.href = "/auth/signin";
+    }
+</script>
+
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "sec1_gr3_fe_src",
+  "version": "1.0.0",
+  "description": "for the Harmony frontend.",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon app.js"
+  },
+  "author": "Group3",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "nodemon": "^3.1.11"
+  }
+}

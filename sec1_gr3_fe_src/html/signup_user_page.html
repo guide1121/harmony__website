@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="logo_blue.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --accent-color: #2D1A6E;
+            --base-color: white;
+            --text-color: #2E2B41;
+            --input-color: #F3F0FF;
+        }
+
+        html {
+            font-size: 12pt;
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        body {
+            min-height: 100vh;
+            background-image: url(/assets_login_reg/background.jpg);
+            background-size: cover;
+            background-position: right;
+            overflow: hidden;
+        }
+
+        .wrapper {
+            box-sizing: border-box;
+            background-color: var(--base-color);
+            height: 100vh;
+            width: max(40%, 600px);
+            padding: 10px;
+            border-radius: 0 20px 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        form {
+            width: min(400px, 100%);
+            margin-top: 20px;
+            margin-bottom: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        form>section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        form label {
+            flex-shrink: 0;
+            height: 50px;
+            width: 50px;
+            background-color: var(--accent-color);
+            fill: var(--base-color);
+            color: var(--base-color);
+            border-radius: 10px 0 0 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        form input {
+            box-sizing: border-box;
+            flex-grow: 1;
+            min-width: 0;
+            height: 50px;
+            padding: 1em;
+            font: inherit;
+            border-radius: 0 10px 10px 0;
+            border: 2px solid var(--input-color);
+            border-left: none;
+            background-color: var(--input-color);
+            transition: 150ms ease;
+        }
+
+        form input:hover {
+            border-color: var(--accent-color);
+        }
+
+        form input:focus {
+            outline: none;
+            border-color: var(--text-color);
+        }
+
+        section:has(input:focus)>label {
+            background-color: var(--text-color);
+        }
+
+        form input::placeholder {
+            color: var(--text-color);
+        }
+
+        form button {
+            margin-top: 10px;
+            border: none;
+            border-radius: 1000px;
+            padding: .85em 4em;
+            background-color: var(--accent-color);
+            color: var(--base-color);
+            font: inherit;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 150ms ease;
+        }
+
+        form button:hover {
+            background-color: var(--text-color);
+        }
+
+        form button:focus {
+            outline: none;
+            background-color: var(--text-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent-color)
+        }
+
+
+        @media(max-width: 1100px) {
+            .wrapper {
+                width: min(600px, 100%);
+                border-radius: 0;
+            }
+        }
+
+        form section.incorrect label {
+            background-color: rgb(255, 48, 48);
+        }
+
+        form section.incorrect input {
+            border-color: rgb(255, 48, 48);
+        }
+
+        #error-message {
+            color: rgb(255, 48, 48);
+        }
+    </style>
+
+    <title>Sign Up</title>
+</head>
+
+<body>
+    <section class="wrapper">
+        <h1>Sign Up</h1>
+        <p id="error-message"></p>
+        <form id="form" novalidate>
+            <section>
+                <label for="firstname-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="#00000">
+                        <path
+                            d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z" />
+                    </svg>
+                </label>
+                <input required type="text" name="firstname" id="firstname-input" placeholder="Firstname">
+            </section>
+            <section>
+                <label for="lastname-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="#00000">
+                        <path
+                            d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z" />
+                    </svg>
+                </label>
+                <input required type="text" name="lastname" id="lastname-input" placeholder="Lastname">
+            </section>
+            <section>
+                <label for="address-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="#00000">
+                        <path d="M160-120v-480l320-240 320 240v480H560v-280H400v280H160Z" />
+                    </svg>
+                </label>
+                <input required type="text" name="address" id="address-input" placeholder="Address">
+            </section>
+            <section>
+                <label for="tel-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="#00000">
+                        <path
+                            d="M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12Z" />
+                    </svg>
+                </label>
+                <input required type="text" name="tel" id="tel-input" placeholder="Tel">
+            </section>
+            <section>
+                <label for="age-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="#FFFFF">
+                        <path
+                            d="M680-80v-120H560v-80h120v-120h80v120h120v80H760v120h-80Zm-480-80q-33 0-56.5-23.5T120-240v-480q0-33 23.5-56.5T200-800h40v-80h80v80h240v-80h80v80h40q33 0 56.5 23.5T760-720v244q-20-3-40-3t-40 3v-84H200v320h280q0 20 3 40t11 40H200Zm0-480h480v-80H200v80Zm0 0v-80 80Z" />
+                    </svg>
+                </label>
+                <input required type="age" name="age" id="age-input" placeholder="Age">
+            </section>
+            <section>
+                <label for="email-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="#FFFFFF">
+                        <path
+                            d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280 320-200v-80L480-520 160-720v80l320 200Z" />
+                    </svg>
+                </label>
+                <input required type="text" name="email" id="email-input" placeholder="Email">
+            </section>
+            <section>
+                <label for="password-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="#00000">
+                        <path
+                            d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z" />
+                    </svg>
+                </label>
+                <input required type="password" name="password" id="password-input" placeholder="Password">
+            </section>
+            <section>
+                <label for="repeat-password-input">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="#00000">
+                        <path
+                            d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z" />
+                    </svg>
+                </label>
+                <input required type="password" name="repeat-password" id="repeat-password-input"
+                    placeholder="Repeat Password">
+            </section>
+            <button type="submit">Signup</button>
+        </form>
+        <p>Already have an Account? <a href="/auth/signin">Login</a></p>
+    </section>
+
+</body>
+<script defer>
+    //js that check error in form
+    const form = document.getElementById('form')
+    const firstname_input = document.getElementById('firstname-input')
+    const lastname_input = document.getElementById('lastname-input')
+    const address_input = document.getElementById('address-input')
+    const tel_input = document.getElementById('tel-input')
+    const age_input = document.getElementById('age-input')
+    const email_input = document.getElementById('email-input')
+    const password_input = document.getElementById('password-input')
+    const repeat_password_input = document.getElementById('repeat-password-input')
+    const error_message = document.getElementById('error-message')
+
+
+    async function registerAPI(userData) {
+        try {
+            const response = await fetch("http://localhost:8080/user", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ User: userData }), // 👈 ต้องห่อด้วย key "User"
+            });
+
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            return { error: true, message: "Network error" };
+        }
+    }
+
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        document.querySelectorAll('form section').forEach(sec => {
+            sec.classList.remove('incorrect')
+        })
+        let errors = []
+
+        if (firstname_input) {
+            //signUp page
+
+            errors = getSignupFormErrors(firstname_input.value, lastname_input.value, address_input.value, tel_input.value, age_input.value, email_input.value, password_input.value, repeat_password_input.value)
+        }
+        else {
+            console.log("SignIn");
+
+            //signin page
+            errors = getSigninFormErrors(email_input.value, password_input.value)
+        }
+
+        if (errors.length > 0) {
+            //check if have error
+            e.preventDefault()
+            error_message.innerText = errors.join(". ")
+        }
+
+        function getSignupFormErrors(firstname, lastname, address, tel, age, email, password, repeatPassword) {
+            let errors = []
+
+            if (!firstname) {
+                errors.push('Firstname is required')
+                firstname_input.parentElement.classList.add('incorrect')
+            }
+            if (!lastname) {
+                errors.push('Lastname is required')
+                lastname_input.parentElement.classList.add('incorrect')
+            }
+            if (!address) {
+                errors.push('Address is required')
+                address_input.parentElement.classList.add('incorrect')
+            }
+            if (!tel) {
+                errors.push('Phone Number is required')
+                tel_input.parentElement.classList.add('incorrect')
+            }
+            if (!age) {
+                errors.push('Age is required')
+                age_input.parentElement.classList.add('incorrect')
+            }
+            if (!email) {
+                errors.push('Email is required')
+                email_input.parentElement.classList.add('incorrect')
+            }
+            if (!password) {
+                errors.push('Password is required')
+                password_input.parentElement.classList.add('incorrect')
+            }
+            if (!repeatPassword) {
+                errors.push('Password repeat is required')
+                repeat_password_input.parentElement.classList.add('incorrect')
+            }
+            if (password.length < 8) {
+                errors.push('Password must have at least 8 characters')
+                password_input.parentElement.classList.add('incorrect')
+            }
+            if (password !== repeatPassword) {
+                errors.push('Password does not match')
+                password_input.parentElement.classList.add('incorrect')
+                repeat_password_input.parentElement.classList.add('incorrect')
+
+            }
+            return errors;
+        }
+
+        const allInputs = [firstname_input, lastname_input, address_input, tel_input, email_input, password_input, repeat_password_input]
+
+        allInputs.forEach(input => {
+            input.addEventListener('input', () => {
+                if (input.parentElement.classList.contains('incorect')) {
+                    input.parentElement.classList.remove('incorrect')
+                    error_message, innerText = ''
+                }
+            })
+        })
+
+        // เก็บค่าจาก input
+        const userData = {
+            FName: firstname_input.value,
+            LName: lastname_input.value,
+            Address: address_input.value,
+            Age: age_input.value,
+            Email: email_input.value,
+            Password: password_input.value,
+            Tel: tel_input.value
+        };
+
+        const response = await registerAPI(userData);
+
+        if (!response.error) {
+            alert("Register Success! Your ID: " + response.data);
+            window.location.href = "/auth/signin";
+        } else {
+            error_message.innerText = response.message;
+            console.log(response);
+        }
+    })
+
+
+
+</script>
+
+
+</html>

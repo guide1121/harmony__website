@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <title>My Account - Harmony</title>
+    <style>
+        main {
+            padding: 40px;
+            background-color: #f3f0ff;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d1a6e;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        form {
+            margin-bottom: 40px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #2d1a6e;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4b2fa3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div id="navbar-container"></div>
+        <script>
+            fetch('/nav')
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById('navbar-container').innerHTML = data;
+                    updateAuthButtons();
+                });
+        </script>
+    </header>
+
+    <main>
+        <h1>My Account</h1>
+        <section class="container">
+            <!-- Personal Info -->
+            <h2>Personal Information</h2>
+            <form id="userForm">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" name="fname" />
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" name="lname" />
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" />
+                <label for="tel">Phone</label>
+                <input type="text" id="tel" name="tel" />
+                <label for="address">Address</label>
+                <input type="text" id="address" name="address" />
+                <button type="button" onclick="updateUser()">Update Info</button>
+            </form>
+
+            <!-- Orders -->
+            <h2>My Orders</h2>
+            <table id="ordersTable">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="footer-container">
+        <div class="footer-top">
+            <div class="footer-logo">
+                <a href="/">
+                    <img src="/logo_blue.png" alt="Mahidol Learning Center Logo" class="nav-logo" />
+                </a>
+                <p class="logo-description">
+                    ศูนย์การเรียนรู้มหิดล, มหาวิทยาลัยมหิดล<br />
+                    ชั้น 1, 999 ถ.พุทธมณฑลสาย 4, ต.ศาลายา, อ.พุทธมณฑล, จ.นครปฐม 73170 ประเทศไทย
+                </p>
+            </div>
+
+            <section class="footer-nav">
+                <ul>
+                    <li><a href="/">หน้าหลัก (Home)</a></li>
+                    <li><a href="/products">ผลิตภัณฑ์ (Product)</a></li>
+                    <li><a href="/ourteam">ทีมของเรา (Our Team)</a></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Faculty of ICT, Mahidol University. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/navbar.js"></script>
+    <script>
+        const token = localStorage.getItem("authToken");
+        async function loadUser() {
+            const res = await fetch("http://localhost:8080/me", {
+                headers: {
+                    "authorization": token
+                },
+            });
+            const data = await res.json();
+            console.log(data);
+
+            document.getElementById("fname").value = data.data.FName;
+            document.getElementById("lname").value = data.data.LName;
+            document.getElementById("email").value = data.data.Email;
+            document.getElementById("tel").value = data.data.Tel;
+            document.getElementById("address").value = data.data.Address;
+        }
+
+        async function updateUser() {
+            const payload = {
+                User: {
+                    FName: document.getElementById("fname").value,
+                    LName: document.getElementById("lname").value,
+                    Email: document.getElementById("email").value,
+                    Tel: document.getElementById("tel").value,
+                    Address: document.getElementById("address").value
+                }
+            };
+            const res = await fetch("http://localhost:8080/user", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "authorization": token
+                },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            alert(result.message);
+        }
+
+        async function loadOrders() {
+            const res = await fetch("http://localhost:8080/orders/me", {
+                headers: { "authorization": token }
+            });
+            const orders = await res.json();
+            const tbody = document.querySelector("#ordersTable tbody");
+            tbody.innerHTML = "";
+            orders.forEach(o => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+        <td>${o.Orders_ID}</td>
+        <td>${o.Orders_Name}</td>
+        <td>${o.Orders_price}</td>
+        <td>${o.Orders_Quantity}</td>
+        <td>${new Date(o.Orders_datetime).toLocaleString()}</td>
+        <td><button onclick="deleteOrder(${o.Orders_ID})">Delete</button></td>
+      `;
+                tbody.appendChild(row);
+            });
+        }
+
+        async function deleteOrder(orderId) {
+            const res = await fetch("http://localhost:8080/orders/" + orderId, {
+                method: "DELETE",
+                headers: { "authorization": token }
+            });
+            const result = await res.json();
+            alert(result.message);
+            loadOrders();
+        }
+
+        loadUser();
+        loadOrders();
+    </script>
+    <script src="navbar.js"></script>
+    <script>
+        function logout() {
+            // ลบ token และสถานะการ login ออกจาก localStorage
+            localStorage.removeItem("authToken");
+            localStorage.removeItem("isLoggedIn");
+            localStorage.removeItem("userRole");
+
+            alert("You have been logged out!");
+
+            // redirect ไปหน้า login
+            window.location.href = "/auth/signin";
+        }
+    </script>
+
+</body>
+
+</html>

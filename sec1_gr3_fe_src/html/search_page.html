@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/logo_blue.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+    <link rel="stylesheet" href="/styles/footer.css" />
+    <style>
+        :root {
+            --accent-color: #2D1A6E;
+            --base-color: white;
+            --text-color: #2E2B41;
+            --input-color: #F3F0FF;
+        }
+
+        .advanced-search {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .advanced-search h1 {
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #444;
+        }
+
+        .form-group input[type="text"] {
+            width: 96%;
+            height: 20px;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        .form-group select {
+            width: 100%;
+            height: 40px;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 6px;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            width: 200px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-search {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-clear {
+            background-color: white;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+        }
+    </style>
+    <title>Search - Harmony</title>
+</head>
+
+<body>
+    <header>
+        <div id="navbar-container"></div>
+        <script>
+            fetch('/nav')
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById('navbar-container').innerHTML = data;
+                    updateAuthButtons();
+                });
+        </script>
+    </header>
+    <main>
+        <section class="advanced-search">
+            <h1>ADVANCE SEARCH</h1>
+            <form id="searchForm">
+                <div class="form-group">
+                    <label for="category">Category:</label>
+                    <select id="category">
+                        <option value="">-- Select Category --</option>
+                        <option value="1">กรอบรูป</option>
+                        <option value="2">เสื้อ</option>
+                        <option value="3">นาฬิกา</option>
+                        <option value="4">เครื่องแบบผู้หญิง</option>
+                        <option value="5">เครื่องแบบผู้ชาย</option>
+                        <option value="6">กระเป๋า</option>
+                        <option value="7">แก้วน้ำ</option>
+                        <option value="8">ขวดน้ำ</option>
+                        <option value="9">สายคล้องบัตร</option>
+                        <option value="10">Card Holder</option>
+                        <option value="11">พวงกุญแจ</option>
+                        <option value="12">หมวก</option>
+                        <option value="13">ปากกา</option>
+                        <option value="14">ร่ม</option>
+                        <option value="15">สมุด</option>
+                        <option value="16">เครื่องคิดเลข</option>
+                        <option value="17">ผ้าพันคอ</option>
+                        <option value="18">เก้าอี้</option>
+                        <option value="19">ที่กันแดดในรถ</option>
+                        <option value="20">ตุ๊กตา</option>
+                        <option value="21">ปฏิทิน</option>
+                        <option value="22">Flash drive</option>
+                        <option value="23">สติ๊กเกอร์</option>
+                        <option value="24">การแพทย์</option>
+                        <option value="25">เข็มกลัด</option>
+                        <option value="26">ทีที่หนีบกระดาษ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="productName">Product Name:</label>
+                    <input type="text" id="productName" placeholder="Search by name..." />
+                </div>
+
+                <div class="form-group">
+                    <label>Gender:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="male" /> Male</label>
+                        <label><input type="radio" name="gender" value="female" /> Female</label>
+                        <label><input type="radio" name="gender" value="unisex" /> Unisex</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-search">Search</button>
+                    <button type="reset" class="btn btn-clear">Clear</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+    <footer class="footer-container">
+        <div class="footer-top">
+            <div class="footer-logo">
+                <a href="/">
+                    <img src="/logo_blue.png" alt="Mahidol Learning Center Logo" class="nav-logo" />
+                </a>
+                <p class="logo-description">
+                    ศูนย์การเรียนรู้มหิดล, มหาวิทยาลัยมหิดล<br />
+                    ชั้น 1, 999 ถ.พุทธมณฑลสาย 4, ต.ศาลายา, อ.พุทธมณฑล, จ.นครปฐม 73170 ประเทศไทย
+                </p>
+            </div>
+
+            <section class="footer-nav">
+                <ul>
+                    <li><a href="/">หน้าหลัก (Home)</a></li>
+                    <li><a href="/products">ผลิตภัณฑ์ (Product)</a></li>
+                    <li><a href="/ourteam">ทีมของเรา (Our Team)</a></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Faculty of ICT, Mahidol University. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+
+<script src="/navbar.js"></script>
+<script>
+    document.getElementById("searchForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const category_id = document.getElementById("category").value;
+        const name = document.getElementById("productName").value.trim();
+        const gender = document.querySelector('input[name="gender"]:checked')?.value;
+
+        const params = new URLSearchParams();
+        if (category_id) params.append("category_id", category_id);
+        if (name) params.append("name", name);
+        if (gender) params.append("gender", gender);
+
+        window.location.href = `search/results?${params.toString()}`;
+    });
+</script>
+<script>
+    function logout() {
+        // ลบ token และสถานะการ login ออกจาก localStorage
+        localStorage.removeItem("authToken");
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("userRole");
+
+        alert("You have been logged out!");
+
+        // redirect ไปหน้า login
+        window.location.href = "/auth/signin";
+    }
+</script>
+
+</html>

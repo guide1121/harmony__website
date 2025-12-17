@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/logo_blue.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/styles/main_styles.css" />
+    <link rel="stylesheet" href="/styles/navbar.css" />
+
+    <title>Users Management- Harmony</title>
+
+    <style>
+        h1 {
+            color: #2d1a6e;
+            text-align: center;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #2d1a6e;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4b2fa3;
+        }
+
+        #error-message {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <body>
+        <header>
+            <div id="navbar-container"></div>
+            <script>
+                fetch('/admin/nav')
+                    .then(res => res.text())
+                    .then(data => {
+                        document.getElementById('navbar-container').innerHTML = data;
+                        updateAuthButtons(); 
+                    });
+            </script>
+            <script>
+                function logout() {
+                    // ลบ token และสถานะการ login ออกจาก localStorage
+                    localStorage.removeItem("authToken");
+                    localStorage.removeItem("isLoggedIn");
+                    localStorage.removeItem("userRole");
+
+                    alert("You have been logged out!");
+
+                    // redirect ไปหน้า login
+                    window.location.href = "/auth/signin";
+                }
+            </script>
+        </header>
+        <main>
+            <h1>Edit Admin Information</h1>
+            <p id="error-message"></p>
+            <form id="editForm">
+                <label for="fname">Firstname</label>
+                <input type="text" id="fname" name="fname" required />
+
+                <label for="lname">Lastname</label>
+                <input type="text" id="lname" name="lname" required />
+
+                <label for="address">Address</label>
+                <input type="text" id="address" name="address" required />
+
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" required />
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required />
+
+                <label for="tel">Phone Number</label>
+                <input type="text" id="tel" name="tel" required />
+
+                <section style="display: flex; justify-content: space-between; margin-top: 20px;">
+                    <button type="button" onclick="goBack()"
+                        style="background-color: #ccc; color: black;">Cancel</button>
+                    <button type="submit">Update</button>
+                </section>
+            </form>
+
+            <script>
+                function goBack() {
+                    window.location.href = "/admin/users";
+                }
+                const form = document.getElementById("editForm");
+                const errorMessage = document.getElementById("error-message");
+
+                // ดึง userId จาก query string
+                const urlParams = new URLSearchParams(window.location.search);
+                const userId = urlParams.get("userid");
+
+                if (!userId) {
+                    errorMessage.textContent = "Missing User ID";
+                } else {
+                    fetch(`http://localhost:8080/user/${userId}`, {
+                        headers: {
+                            "Authorization": localStorage.getItem("authToken")
+                        }
+                    })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (!data.error) {
+                                const user = data.data;
+                                document.getElementById("fname").value = user.FName;
+                                document.getElementById("lname").value = user.LName;
+                                document.getElementById("address").value = user.Address;
+                                document.getElementById("age").value = user.Age;
+                                document.getElementById("email").value = user.Email;
+                                document.getElementById("tel").value = user.Tel;
+                            } else {
+                                errorMessage.textContent = data.message;
+                            }
+                        })
+                        .catch(err => {
+                            errorMessage.textContent = "Failed to fetch user data";
+                            console.error(err);
+                        });
+                }
+
+                form.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+
+                    const updatedUser = {
+                        User_ID: userId,
+                        FName: form.fname.value,
+                        LName: form.lname.value,
+                        Address: form.address.value,
+                        Age: form.age.value,
+                        Email: form.email.value,
+                        Password: "unchanged",
+                        Tel: form.tel.value
+                    };
+
+                    const response = await fetch("http://localhost:8080/user", {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": localStorage.getItem("authToken")
+                        },
+                        body: JSON.stringify({ User: updatedUser })
+                    });
+
+                    const result = await response.json();
+
+                    if (!result.error) {
+                        alert("Admin updated successfully!");
+                        window.location.href = "/admin/users";
+                    } else {
+                        errorMessage.textContent = result.message;
+                    }
+                });
+            </script>
+        </main>
+    </body>
+
+</html>
+</body>
+
+</html>

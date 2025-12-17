@@ -1,0 +1,35 @@
+{
+  "name": "the-harmony-website",
+  "version": "1.0.0",
+  "description": "Hi, do you have a good day.",
+  "main": "src/app.js",
+  "scripts": {
+    "tailwind": "npx @tailwindcss/cli -i ./tailwind/input.css -o ./public/assets/styles/styles.css --watch",
+    "start": "nodemon app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shiho-py/The-Harmony-Website.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Shiho-py/The-Harmony-Website/issues"
+  },
+  "homepage": "https://github.com/Shiho-py/The-Harmony-Website#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jwt-simple": "^0.5.6",
+    "multer": "^2.0.2",
+    "mysql2": "^3.15.3",
+    "nodemon": "^3.1.10",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1"
+  },
+  "devDependencies": {
+    "connect-livereload": "^0.6.1",
+    "livereload": "^0.10.3"
+  }
+}
